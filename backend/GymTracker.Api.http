@@ -1,6 +1,16 @@
-@GymTracker.Api_HostAddress = http://localhost:5281
+@host = http://localhost:5281
 
-GET {{GymTracker.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Alle Übungen abrufen
+GET {{host}}/api/exercises
 
-###
+### Neue Übung anlegen
+POST {{host}}/api/exercises
+Content-Type: application/json
+
+{
+  "name": "Bankdrücken",
+  "muscleGroup": "Brust"
+}
+
+### Eine Übung abrufen
+GET {{host}}/api/exercises/1
